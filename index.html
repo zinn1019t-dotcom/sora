@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日検表計算攻略サイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>日検表計算攻略サイト</h1>
+    <div class="inbi" class="secret-link"><a href="https://xn--gi8h42h.ws/" target="_blank">　</a></div>
+    <p>このサイトは第140回の過去問をベースに解説をしていくよ。問題全文は<a href="./140-SP-Q.pdf" target="_blank" class="pdf-link"><span
+                class="big-word">こちら</span></a>から</p>
+    <p>　</p>
+    <div class="sidebar">
+        <h3>メニュー</h3>
+        <ul>
+            <li><a href="#section1">1. 表を作成する</a></li>
+            <li><a href="#section2">2. 表検索　　　｜=VLOOKUP</a></li>
+            <li><a href="#section3">3. 計算　　　　｜=ROUND</a></li>
+            <li><a href="#section4">4. 表の計算　　｜=ROUNDDOWN(IF)</a></li>
+            <li><a href="#section5">5. 右端抽出　　｜=VLOOKUP(RIGHT)</a></li>
+            <li><a href="#section6">6. 判定　　　　｜=VLOOKUP(IF)</a></li>
+            <li><a href="#section7">7. 合計　　　　｜=SUM</a></li>
+            <li><a href="#section8">8. 抽出</a></li>
+            <li><a href="#section9">9. 出力形式２　｜=DSUM</a></li>
+            <li><a href="#section10">10. 出力形式３</a></li>
+            <li><a href="#section11">11. 罫線など</a></li>
+            <li><a href="#section12">12. グラフ</a></li>
+            <li><a href="#section13">13. ーーー</a></li>
+            <li><a href="#section14">14. ーーー</a></li>
+        </ul>
+    </div>
+
+    <div class="sidebar-right" id="drag-sidebar">
+        <h3 class="drag-handle">
+            メモ　　　
+            <span class="btn-group">
+                <button type="button" class="minimize-btn" onclick="minimizeMemo()">最小化</button>
+                <button type="button" class="reset-btn" onclick="resetMemoSize()">サイズリセット</button>
+            </span>
+        </h3>
+        <textarea id="memoInput" placeholder="保存機能がついてる。えらい。"></textarea>
+        <img id="memo-icon" class="minimized-icon" src="memmo.png" alt="メモを開く" onclick="maximizeMemo()">
+    </div>
+    <header class="search-header">
+        <div class="search-container">
+            <div id="achievementsBar" class="achievements-bar"></div>
+            <input type="text" id="searchInput" class="search-input" placeholder="ページ内を検索　/　数値を入力して計算"
+                autocomplete="off">
+            <!-- 💡 右側：ダークモード切り替えボタン（月画像） -->
+            <!-- 💡 右側：大きめにした月アイコンボタン -->
+            <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="テーマの切り替え">
+                <img id="themeIcon" src="moon.png" alt="モード切り替え">
+            </button>
+            <ul id="suggestList" class="suggest-list"></ul>
+        </div>
+    </header>
+
+    <!-- 検索対象のコンテンツ -->
+    <main class="content-area" id="searchableContent">
+        <div class="table-area" id="main">
+            <h2 id="section1" tabindex="-1">1.表を作成する
+            </h2>
+            <p>まず「＜出力形式１＞のような〇〇表を作成しなさい」っていう指示があるのでセルの一番上に〇〇表（タイトル）、<br>その1つ下にCO、会社名などを書いていくよ。</p>
+            <img src="mondai1.png" alt="mondai1" class="mondai1">
+            <img src="kaitou1.png" alt="kaitou1" class="mondai1">
+            <p>次に、入力データを入力する。</p>
+            <p>左上の＜入力データ＞って書かれてるとこを全部写してね。</p>
+            <img src="mondai2.png" alt="mondai2" class="mondai2">
+            <img src="kaitou2.png" alt="kaitou2" class="kaitou2">
+            <p>101Bは一回打ってしまえばそのセルを<span class="big-word"> Ctrl + C </span>でコピーして下矢印キー、<span class="big-word"> Ctrl + V
+                </span>で貼り付けたらミスが少なくて便利！</p>
+            <p>部COは11,12,13のセットが連続して4セットあるので、11,12,13を１セットだけ手打ちする→11,12,13を選択してコピー、<br>その下に貼り付けしたらタイムロスが少ない！</p>
+            <p>受注数、完成数は手打ちするしかないから<span class="big-word">テンキー</span>を使って素早く入力しよう。これは少し慣れが必要なのでたくさん練習するしかないです。がんばれ</p>
+            <img src="kaitou3.png" alt="kaitou3" class="kaitou3">
+            <p>全部入力し終えたら4桁を超える数値にはコンマを必ずつけないと減点になるので、全て書き終えたら全選択して忘れず<span class="big-word">コンマボタン</span>を押すこと。</p>
+            <h2 id="section2" tabindex="-1">2.表検索</h2>
+            <p>次は表検索をします。ここは難関ポイントなのでサクッと覚えてしまおう。</p>
+            <p>＜会社テーブル＞と＜部品テーブル＞を表の右側の空いてるとこに書くよ。</p>
+            <img src="mondai3.png" alt="mondai3" class="mondai3">
+            <img src="kaitou4.png" alt="kaitou4" class="kaitou4">
+            <p>会COとか会社名とかのタイトルは書かなくてＯＫ</p>
+            <p>動画で解説してみたので是非ご視聴ください。音出ます</p>
+            <video src="douga1.mp4" controls class="douga1"></video>
+            <p><span class="big-word">=VLOOKUP :表検索</span></p>
+            <h2 id="section3" tabindex="-1">3.計算</h2>
+            <p>問題文「加工賃＝加工賃単価 ✖ 完成数（100位未満切り捨て）※加工賃単価は＜部品テーブル＞を参照する。」</p>
+            <p>ここで注意することは、「〇〇位未満<span class="big-word">切り上げ</span>」「〇〇未満<span
+                    class="big-word">切り捨て</span>」などの関数を間違えないこと。
+            </p>
+            <p>今回は切り捨てと書いてあるので<span class="big-word"> =ROUNDDOWN
+                </span>を最初に書きます。=rounddまで書いたらさっきの動画で紹介したTabキーでショートカットできるよ。
+            </p>
+            <p>加工賃単価は部品テーブルを参照するので<strong>表検索（VLOOKUP）をROUNDDOWNの中に</strong>入れよう。</p>
+            <img src="kaitou5.png" alt="kaitou5" class="kaitou5">
+            <p>検索値は部COでも部品名でもどっちでも良いけど、個人的にはテーブルの一番左にあるものを検索値にしたほうが覚えやすいし間違えにくいと思う。</p>
+            <img src="kaitou6.png" alt="kaitou6" class="kaitou6">
+            <p>今回は加工賃単価（部品テーブルの右の列）を返したいので列番号は検索値にした部COの"11"から2つ右にずれて、3になるよ。</p>
+            <p>加工賃単価 ✖ 完成数なので、加工賃単価の部分は終わり。次は完成数とかけ算をする。</p>
+            <img src="kaitou7.png" alt="kaitou7" class="kaitou7">
+            <p>これで「加工賃単価 ✖ 完成数」が完成した。あと一つ「100位未満切り捨て」をやっていこう。</p>
+            <p>"+" が足し算、"-" が引き算、"*" がかけ算、"/" が割り算。</p>
+            <img src="kaitou8.png" alt="kaitou8" class="kaitou8">
+            <p>桁数のとこに〇〇位未満と言われている数についてる<span class="big-word">ゼロの数だけマイナス（ - ）をする</span>よ。</p>
+            <p>今回は100位未満なので<strong>ゼロが2個ついてる、だからゼロを2個消す</strong>って感じで-2。最後に閉じカッコでエンター。</p>
+            <p>逆に小数第2位未満とか言われたらマイナスはつけず、<strong>〇位を-1した値</strong>を入力してあげればおｋ。小数第1位未満=0、小数第2未満=1、小数第3未満=2。</p>
+            <p>整数未満と小数第1位未満は同じ意味で、どっちも0を入力する。最後に右下の四角をダブルクリックして下まで伸ばしてあげてね</p>
+            <p>コンマ忘れずに（←忘れてて今この文付け足ししてる人）</p>
+            <p><span class="big-word">=ROUND ：四捨五入</span></p>
+            <p><span class="big-word">=ROUNDUP ：切り上げ</span></p>
+            <p><span class="big-word">=ROUNDDOWN ：切り捨て</span></p>
+            <h2 id="section4" tabindex="-1">4.表の計算</h2>
+            <p>次は表の指示通りに計算してみよう。</p>
+            <img src="mondai4.png" alt="mondai4" class="mondai4">
+            <p>整数未満切り捨て、と式の下に書いてあるからまずは=rounddownでやっていこう。</p>
+            <p>加工賃が20万以上なら運送費は<strong>受注数×20.3</strong>、それ以外（加工賃が20万未満）なら<strong>受注数×18.2</strong></p>
+            <p>条件分岐があるからrounddownの中で<span class="big-word">IF</span>を使ってみよう。（）の中の関数は<strong>イコール（ =
+                    ）がいらない</strong>から気を付けて。</p>
+            <img src="kaitou9.png" alt="kaitou9" class="kaitou9">
+            <p>エンター押したら<strong>伸ばし、コンマ</strong>を忘れずに</p>
+            <h2 id="section5" tabindex="-1">5.右端抽出</h2>
+            <p>次は乗率をいじるので乗率テーブルを書いていこう。</p>
+            <img src="mondai5.png" alt="mondai5" class="mondai5">
+            <img src="kaitou10.png" alt="kaitou10" class="kaitou10">
+            <p>小数点などの数値を入力するときはこんな風に小数第2位まで勝手に入力されることがあるから、コンマボタンの右にあるやつで状況によって変えてね。</p>
+            <img src="kaitou11.png" alt="kaitou11" class="kaitou11">
+            <img src="gif1.gif" alt="gif1" class="gif1">
+            <p>問題に戻ると　乗率は＜乗率テーブルを参照＞、乗率テーブルの下に「区分は会COの右から1文字目とする」って書いてあるよね</p>
+            <p>わかりやすく言えば、101Bだったら区分（右のアルファベット）はBだから乗率は<strong>5.7%</strong>になるってこと。</p>
+            <p>それを全部手動でやるわけにはいかないから自動でやってくれる式を書くよ。</p>
+            <p>まずvlookupで101Bを5.7%にするようにしたい。けど検索値が101Bだと、B単体ではないから範囲を探せないよね。</p>
+            <p>そういう右の文字だけで探したいなってときに使えるのが<span class="big-word">RIGHT関数</span>といって、対象を右から何文字残すかっていうのを指定できるよ。</p>
+            <img src="kaitou12.png" alt="kaitou12" class="kaitou12">
+            <p>これで101BからB以外を消してB単体でvlookupできるようになる。</p>
+            <img src="kaitou13.png" alt="kaitou13" class="kaitou13">
+            <p>vlookで検索値を101を剥がしたBにし、Bが入っている乗率テーブルを選択。区分が1列目、乗率が2列目なので2を入力。検索方法は0でOK</p>
+            <div class="image-container">
+                <img src="kaitou14.png" alt="kaitou14" class="kaitou14">
+                <img src="kaitou15.png" alt="kaitou15" class="kaitou15">
+            </div>
+            <p>こんな風になったら%ボタンを押し、ずらしを調整して乗率テーブルと同じ表示になるように直すよ。</p>
+            <p>諸経費と請求額は書いてある通りに計算すればOK。</p>
+            <img src="kaitou16.png" alt="kaitou16" class="kaitou16">
+            <img src="kaitou17.png" alt="kaitou17" class="kaitou17">
+            <p><span class="big-word">=RIGHT：右抽出</span></p>
+            <p><span class="big-word">=LEFT：左抽出</span></p>
+            <h2 id="section6" tabindex="-1">6.判定</h2>
+            <p>まず判定表を書く。</p>
+            <img src="kaitou18.png" alt="kaitou18" class="kaitou18">
+            <p>アスタリスクは必ず<strong>全角</strong>で打ち、条件として1と10000の値を書いておくよ。</p>
+            <img src="kaitou19.png" alt="kaitou19" class="kaitou19">
+            <p>まずvlookを出し、表の左の条件に書いてある諸経費とかを検索値に入れる。</p>
+            <p>範囲を判定表とし、列番号にifを出す。ifの中に完成数の判定式を書き、完成数が1500以上なら判定表の3列目、それ以外なら2列目を返すようにする。</p>
+            <p>こんな感じで条件が二個ある判定の問題のときは検索方法を1にしておくのが重要。</p>
+            <img src="kaitou20.png" alt="kaitou20" class="kaitou20">
+            <h2 id="section7" tabindex="-1">7.合計</h2>
+            <p>出力形式1と同じ位置に「合　計」を書くよ。スペースは空けないと減点になる場合があるから空けてね</p>
+            <img src="mondai6.png" alt="mondai6" class="mondai6">
+            <p>横線（ー）が引かれているセルには合計の値は必要ないからsumか<strong>「alt + shift + =」</strong>で合計を出し、横に広げたあと消していってね。</p>
+            <img src="gif2.gif" alt="gif2" class="gif2">
+            <span class="big-word">=SUM：合計</span>
+            <h2 id="section8" tabindex="-1">8.抽出</h2>
+            <p>合計の後には2つめの表を作るよ。2つめの表を作るときにX部品以外、運送費27000以上を抽出してできあがった表をコピーする。</p>
+            <img src="kaitou21.png" alt="kaitou21" class="kaitou21">
+            <p>フィルターを押したら下の画像のように進める。</p>
+            <img src="kaitou22.png" alt="kaitou22" class="kaitou22">
+            <p>運送費も同じく▼を押したら数値フィルター。以上、未満、以下をよく使う。（今回は27000<strong>以上</strong>と言われているので[指定の値以上]を使用。）</p>
+            <img src="kaitou23.png" alt="kaitou23" class="kaitou23">
+            <img src="kaitou24.png" alt="kaitou24" class="kaitou24">
+            <p>貼り付けできたら、<strong>1つめの表と同じように合計を求めてね。（コンマも忘れずに。）</strong></p>
+            <img src="kaitou25.png" alt="kaitou25" class="kaitou25">
+            <p>貼り付け終わったら表のどこかをクリックしてフィルターをもう1回押して抽出を解除するよ。</p>
+            <img src="kaitou26.png" alt="kaitou26" class="kaitou26">
+            <p>最後に受注数の降順に並べ替えしないといけないから受注数の数値を選択して、並べ替えとフィルターから降順を押す。</p>
+            <p>降順押したらウィンドウが出てなんか言われると思うけどそのまま[並べ替え]を押してOK。</p>
+            <p>たまに〇〇の降順、〇〇の昇順みたいな条件が２つある問題が来る時がある。そのときは並べ替えフィルターからユーザー設定の並べ替えを押す。</p>
+            <img src="kaitou26s.png" class="kaitou26s" alt="kaitou26s">
+            <p>レベルの追加から２つめの並べ替えを追加して先に言われてる方を優先にするよ。（〇〇の降順、〇〇の昇順だと前者が優先。）</p>
+            <h2 id="section9" tabindex="-1">9.出力形式２</h2>
+            <img src="kaitou27.png" alt="kaitou27" class="kaitou27">
+            <p>3つめの表を作っていくよ。まず問題の下にある＜出力形式２＞の表をそのまま作る。その下か右かどっかに会社名と4社を書いておく。</p>
+            <p>ここでは新しい<span class="big-word">DSUM関数</span>という関数を使っていくよ。</p>
+            <img src="kaitou28.png" class="kaitou28" alt="kaitou28">
+            <p>まず　<strong>=dsum(</strong>　と入力し、データベースの範囲を「合計を除いた表だけ」選択して<strong>F4を1回</strong>押してね。</p>
+            <p>次に、フィールドの値はdsumを書いている上の分類を表の中から探して選択。そしたら今度は<span class="big-word">F4を2回</span>押してね。</p>
+            <p>最後に、さっき書いたテーブルから今dsumを書いている左の会社名と一致するものを[会社名]を含めて選択してね。ここも選択したら<strong>F4を1回</strong>押すよ。</p>
+            <p>※解説画像の条件の部分がF4を押していない状態になっていますが1回押さないとずれるので忘れず。</p>
+            <img src="gif3.gif" alt="gif3" class="gif3">
+            <p>できたら、下に伸ばして中身の条件を対応する会社名の条件にスライドさせてエンターを押して4つ作るよ。</p>
+            <img src="kaitou29.png" class="kaitou29" alt="kaitou29">
+            <img src="kaitou30.png" class="kaitou30" alt="kaitou30">
+            <p>4つ作れたらそれらを選択して横に伸ばすよ。</p>
+            <p>なんか諸経費の値がおかしいので中を見て直すよ。</p>
+            <img src="kaitou31.png" class="kaitou31" alt="kaitou31">[
+            <p>フィールド（赤枠）が乗率になっているので1つ右にスライドさせて諸経費にあたるようにし、F4を1回。</p>
+            <img src="kaitou32.png" class="kaitou32" alt="kaitou32">
+            <p>各会社ごとに諸経費にスライドさせる。</p>
+            <p>最後に表を選択し、コンマをつける。</p>
+            <span class="big-word">=DSUM：データベース合計</span>
+            <h2 id="section10" tabindex="-1">10.出力形式３</h2>
+            <img src="kaitou33.png" class="kaitou33" alt="kaitou33">
+            <p>まず問題にある出力形式３の表の文字をそのまま打ち込もう。</p>
+            <img src="kaitou34.png" class="kaitou34" alt="kaitou34">
+            <p>書いた文の最初に書いてある条件を画像のように簡略化して書くよ。</p>
+            <p>今回使う関数は、平均・件数・合計の3つ。それぞれ<strong> AVERAGE , COUNT , SUM
+                </strong>の関数で出すことができるけど、ここで使うのはそれぞれの最初に"D"をつけた<br><span class="big-word">DAVERAGE , DCOUNT , DSUM
+                </span>の3つを使うよ。</p>
+            <p>出力形式２でやったやり方とほとんど変わらないから覚えるのも簡単だと思われ</p>
+            <img src="kaitou35.png" class="kaitou35" alt="kaitou35">
+            <p>データベースには合計を除いた表を選択しF4を1回。フィールドには条件の後半にある分類を選択、F4を1回。条件にはさっき書いたやつを選択。そしてF4。</p>
+            <img src="kaitou36.png" class="kaitou36" alt="kaitou36">
+            <p>（平均は整数未満四捨五入の表示とする）とひっそり書いてあるので見落とさないようにしよう。「上の表示桁数を減らす」で勝手にやってくれるよ。<br>コンマもやろう。</p>
+            <img src="kaitou37.png" class="kaitou37" alt="kaitou37">
+            <p>もう２つも同じようにやったら完成。</p>
+            <span class="big-word">=DAVERAGE：データベース平均</span>
+            <p></p>
+            <span class="big-word">=DCOUNT：データベース件数</span>
+            <h2 id="section11" tabindex="-1">11.罫線など</h2>
+            <p>ボーナス問題。何も考えなくておｋ。</p>
+            <img src="kaitou38.png" class="kaitou38" alt="kaitou38">
+            <p>もっと前から中央揃えとかにしててもよかったけど整理系だからここにまとめることにした。忘れなければ好きなタイミングでやって大丈夫。</p>
+            <img src="kaitou39.png" class="kaitou39" alt="kaitou39">
+            <p>出力形式1,2,3と抽出済みの表をCtrlを押しながらドラッグで全部選択し、上の罫線メニューから<strong>格子</strong>を選択。</p>
+            <p>もう一回同じように全選択し、<strong>太い外枠</strong>を選択。</p>
+            <h2 id="section12" tabindex="-1">12.グラフ</h2>
+            <img src="kaitou40.png" class="kaitou40" alt="kaitou40">
+            <p>加工賃・運送費・諸経費を会社名別の積み上げ横棒グラフにする。これは出力形式２を全選択し、おすすめグラフ→積み上げ横棒を選択。</p>
+            <p>なかったらおすすめグラフの右にある棒グラフの一覧から積み上げ横棒を選択してね。</p>
+            <img src="kaitou41.png" class="kaitou41" alt="kaitou41">
+            <p>グラフが出てきたらいい感じにサイズ調整してタイトルを「会社別の集計グラフ」にする。</p>
+            <img src="kaitou42.png" class="kaitou42" alt="kaitou42">
+            <p>最後にグラフをクリックしたら右に＋マークが出てくるから押してグラフ要素の下にある凡例のチェックを<strong>外してもう一回つける</strong>。</p>
+            <p>そしたら凡例が右に移動するのでこれで全部完成。</p>
+            <img src="kaitou43.png" class="kaitou43" alt="kaitou43">
+            <p>出来上がったものがこちらです。お疲れさまでした。</p>
+        </div>
+    </main>
+    <div id="scrollTopBtn" class="scroll-top-container">
+        <svg class="scroll-progress-svg" viewBox="0 0 50 50">
+            <circle class="progress-bg" cx="25" cy="25" r="22" />
+            <circle id="progressCircle" class="progress-bar" cx="25" cy="25" r="22" />
+        </svg>
+        <div class="scroll-top-arrow">▲</div>
+    </div>
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const suggestList = document.getElementById('suggestList');
+        const contentArea = document.getElementById('searchableContent');
+
+        // サジェストのキーボード選択用インデックス管理
+        let selectedSuggestIndex = -1;
+
+        // ==========================================
+        // 🏆 実績（Achievements）管理システム
+        // ==========================================
+        const ACHIEVEMENTS = {
+            SECRET_LINK: {
+                id: 'SECRET_LINK',
+                emoji: '🔗',
+                title: 'class="inbisible"',
+                secretText: 'target="_blank"'
+            },
+            EGGPLANT_RAIN: {
+                id: 'EGGPLANT_RAIN',
+                emoji: '🍆',
+                title: 'ナス召喚士',
+                secretText: 'なんでナス？知らない。'
+            },
+            SHRIMP_MEMO: {
+                id: 'SHRIMP_MEMO',
+                emoji: '🦐',
+                title: 'エビマニア',
+                secretText: '🦐三🦐ｳｫｳｳｫｳ'
+            },
+            CACTUS_FEVER: {
+                id: 'CACTUS_FEVER',
+                emoji: '🌵',
+                title: 'サボテン召喚士',
+                secretText: '0.1%を引いた。'
+            }
+        };
+
+        // リロードでリセット（保存しない）
+        let unlockedAchievements = [];
+
+        // ページロード時に過去の解除実績を描画 ＆ 隠しリンククリック判定をセット
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAchievements();
+
+            // 透明リンク（クラス名 .secret-link または 指定URL）の監視
+            const secretLinks = document.querySelectorAll('a.secret-link, a[href*="https://xn--gi8h42h.ws/"]');
+            secretLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    unlockAchievement('SECRET_LINK');
+                });
+            });
+        });
+
+        // 実績を解除する共通関数
+        function unlockAchievement(key) {
+            const achievement = ACHIEVEMENTS[key];
+            if (!achievement || unlockedAchievements.includes(achievement.id)) return;
+
+            unlockedAchievements.push(achievement.id);
+
+            renderAchievements();
+            showAchievementToast(achievement);
+        }
+
+        // ヘッダー左側（#achievementsBar）へ絵文字バッジを描画
+        function renderAchievements() {
+            const bar = document.getElementById('achievementsBar');
+            if (!bar) return;
+
+            bar.innerHTML = '';
+
+            unlockedAchievements.forEach(id => {
+                const achievement = Object.values(ACHIEVEMENTS).find(a => a.id === id);
+                if (!achievement) return;
+
+                const badge = document.createElement('div');
+                badge.className = 'achievement-badge';
+                badge.innerHTML = `
+                ${achievement.emoji}
+                <div class="tooltip">
+                    <div style="font-weight:bold; color:#fff; margin-bottom:2px;">${achievement.title}</div>
+                    <div>${achievement.secretText}</div>
+                </div>
+            `;
+
+                bar.appendChild(badge);
+            });
+        }
+
+        // 画面右下にポップアップ通知を表示
+        function showAchievementToast(achievement) {
+            const toast = document.createElement('div');
+            toast.className = 'achievement-toast';
+            toast.innerHTML = `
+            <span style="font-size: 1.8rem;">${achievement.emoji}</span>
+            <div>
+                <div class="toast-title">実績解除</div>
+                <div class="toast-desc">${achievement.title}</div>
+            </div>
+        `;
+
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        // 1. 共通化：要素へスクロールして3秒間光らせる関数
+        function highlightAndScroll(element, isCenter = false) {
+            if (!element) return;
+
+            const headerOffset = 80;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            element.classList.remove('highlight-target');
+            void element.offsetWidth; // リフロー発生
+            element.classList.add('highlight-target');
+
+            setTimeout(() => {
+                element.classList.remove('highlight-target');
+            }, 3000);
+        }
+
+        // 🧮 数式かどうかを判定して計算結果を返すヘルパー関数
+        function evaluateMathExpression(str) {
+            const normalized = str.replace(/[＋]/g, '+')
+                .replace(/[ー−]/g, '-')
+                .replace(/[＊×]/g, '*')
+                .replace(/[／÷]/g, '/')
+                .replace(/[（]/g, '(')
+                .replace(/[）]/g, ')')
+                .replace(/\s+/g, '');
+
+            if (!/^[0-9+\-*/().]+$/.test(normalized)) {
+                return null;
+            }
+
+            if (/^[+\-*/().]+$/.test(normalized)) {
+                return null;
+            }
+
+            try {
+                const result = new Function(`return (${normalized})`)();
+                if (typeof result === 'number' && !isNaN(result) && isFinite(result)) {
+                    return Math.round(result * 1e10) / 1e10;
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        // 2. 検索入力時のイベントハンドラ
+        searchInput.addEventListener('input', function () {
+            const query = this.value.trim();
+
+            if (query === '') {
+                suggestList.style.display = 'none';
+                suggestList.innerHTML = '';
+                return;
+            }
+
+            // 💡 簡易計算機能のチェック
+            const mathResult = evaluateMathExpression(query);
+
+            const lowerQuery = query.toLowerCase();
+            const elements = contentArea.querySelectorAll('p, h2, h3');
+            const results = [];
+
+            elements.forEach((element) => {
+                const text = element.textContent;
+                const lowerText = text.toLowerCase();
+                let index = lowerText.indexOf(lowerQuery);
+
+                while (index !== -1) {
+                    const start = Math.max(0, index - 30);
+                    const end = Math.min(text.length, index + query.length + 10);
+                    let snippet = text.substring(start, end);
+
+                    if (start > 0) snippet = '...' + snippet;
+                    if (end < text.length) snippet = snippet + '...';
+
+                    results.push({
+                        element: element,
+                        snippet: snippet,
+                        query: query
+                    });
+
+                    index = lowerText.indexOf(lowerQuery, index + lowerQuery.length);
+                }
+            });
+
+            renderSuggests(results, mathResult);
+        });
+
+        // 3. サジェスト要素の描画
+        function renderSuggests(results, mathResult = null) {
+            suggestList.innerHTML = '';
+            selectedSuggestIndex = -1;
+
+            // 💡 計算結果が存在する場合、サジェストの先頭に追加
+            if (mathResult !== null) {
+                const calcLi = document.createElement('li');
+                calcLi.className = 'suggest-item calc-result-item';
+                calcLi.style.backgroundColor = '#e8f5e9';
+                calcLi.style.borderLeft = '4px solid #2e7d32';
+
+                calcLi.innerHTML = `
+                <span class="suggest-text" style="color: #2e7d32 !important; font-weight: bold;">
+                    計算結果: <span style="font-size: 1.1rem; color: #1b5e20;">${mathResult}</span>
+                </span>
+                <span class="suggest-arrow" style="font-size: 0.8rem; color: #2e7d32;">[クリックでコピー]</span>
+            `;
+
+                calcLi.addEventListener('click', () => {
+                    navigator.clipboard.writeText(mathResult.toString());
+
+                    const memoInput = document.getElementById('memoInput');
+                    if (memoInput) {
+                        memoInput.value += (memoInput.value ? '\n' : '') + `${searchInput.value} = ${mathResult}`;
+                        memoInput.dispatchEvent(new Event('input'));
+                    }
+
+                    suggestList.style.display = 'none';
+                    searchInput.value = mathResult;
+                });
+
+                suggestList.appendChild(calcLi);
+            }
+
+            // 検索結果が0件かつ計算結果もない場合（ナス進呈イースターエッグ）
+            if (results.length === 0 && mathResult === null) {
+                const li = document.createElement('li');
+                li.className = 'suggest-item no-result';
+                li.style.cursor = 'pointer';
+                li.style.color = '#888';
+
+                li.innerHTML = `
+                <span class="suggest-text">見つかりませんでした。慈悲を込めてナスを進呈します🍆</span>
+            `;
+
+                li.addEventListener('click', () => {
+                    suggestList.style.display = 'none';
+                    spawnEggplants(15);
+                    unlockAchievement('EGGPLANT_RAIN');
+                });
+
+                suggestList.appendChild(li);
+                suggestList.style.display = 'block';
+                return;
+            }
+
+            // 検索結果が存在する場合の描画
+            results.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'suggest-item';
+                li.dataset.index = index;
+
+                const escapedQuery = item.query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp(`(${escapedQuery})`, 'gi');
+                const highlightedSnippet = item.snippet.replace(regex, '<strong>$1</strong>');
+
+                li.innerHTML = `
+                <span class="suggest-text">${highlightedSnippet}</span>
+                <span class="suggest-arrow">↪</span>
+            `;
+
+                li.addEventListener('click', () => {
+                    suggestList.style.display = 'none';
+                    highlightAndScroll(item.element, true);
+                });
+
+                suggestList.appendChild(li);
+            });
+
+            suggestList.style.display = 'block';
+        }
+
+        // 4. 左メニュー（サイドバー）リンククリック時の強調スクロール設定
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.sidebar a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+
+                    if (targetElement) {
+                        highlightAndScroll(targetElement);
+                    }
+                });
+            });
+        });
+
+        // 5. 検索窓の外側をクリックしたらサジェストを閉じる処理
+        document.addEventListener('click', function (e) {
+            if (!searchInput.contains(e.target) && !suggestList.contains(e.target)) {
+                suggestList.style.display = 'none';
+            }
+        });
+
+        // 6. メモパネルのドラッグ処理
+        const dragElement = document.getElementById("drag-sidebar");
+        const memoIcon = document.getElementById("memo-icon");
+
+        let posX = 0, posY = 0, mouseX = 0, mouseY = 0;
+        let startX = 0, startY = 0;
+        let wasDragged = false;
+
+        if (dragElement && memoIcon) {
+            dragElement.onmousedown = dragMouseDown;
+            memoIcon.onmousedown = dragMouseDown;
+
+            memoIcon.onclick = function (e) {
+                if (wasDragged) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+                maximizeMemo();
+            };
+        }
+
+        function dragMouseDown(e) {
+            e = e || window.event;
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'TEXTAREA') {
+                return;
+            }
+            e.preventDefault();
+
+            startX = e.clientX;
+            startY = e.clientY;
+            wasDragged = false;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+        }
+
+        function elementDrag(e) {
+            e = e || window.event;
+            e.preventDefault();
+
+            const currentX = e.clientX;
+            const currentY = e.clientY;
+            const moveDistance = Math.sqrt(Math.pow(currentX - startX, 2) + Math.pow(currentY - startY, 2));
+
+            if (moveDistance > 3) {
+                wasDragged = true;
+            }
+
+            posX = mouseX - e.clientX;
+            posY = mouseY - e.clientY;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            dragElement.style.top = (dragElement.offsetTop - posY) + "px";
+            dragElement.style.left = (dragElement.offsetLeft - posX) + "px";
+            dragElement.style.right = "auto";
+        }
+
+        function closeDragElement() {
+            document.onmouseup = null;
+            document.onmousemove = null;
+            setTimeout(() => {
+                wasDragged = false;
+            }, 10);
+        }
+
+        function minimizeMemo() {
+            const sidebar = document.getElementById('drag-sidebar');
+            if (sidebar) sidebar.classList.add('minimized');
+        }
+
+        function maximizeMemo() {
+            const sidebar = document.getElementById('drag-sidebar');
+            if (sidebar) sidebar.classList.remove('minimized');
+        }
+
+        function resetMemoSize() {
+            const memo = document.getElementById('memoInput');
+            if (!memo) return;
+            memo.classList.add('smooth-resize');
+            memo.style.height = '';
+            memo.style.width = '';
+            setTimeout(() => {
+                memo.classList.remove('smooth-resize');
+            }, 300);
+        }
+
+        // 7. メモ内容の localStorage 自動保存・復元機能 ＆ 「🦐」実績判定
+        (function () {
+            const memoInput = document.getElementById('memoInput');
+            if (!memoInput) return;
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const savedText = localStorage.getItem('memo_text');
+                if (savedText !== null) {
+                    memoInput.value = savedText;
+                    if (savedText.trim() === '🦐') {
+                        unlockAchievement('SHRIMP_MEMO');
+                    }
+                }
+            });
+
+            memoInput.addEventListener('input', () => {
+                const val = memoInput.value;
+                localStorage.setItem('memo_text', val);
+
+                if (val.trim() === '🦐') {
+                    unlockAchievement('SHRIMP_MEMO');
+                }
+            });
+        })();
+
+        // 8. ダークモード切り替え ＆ 設定保存処理
+        (function () {
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            if (!themeToggleBtn) return;
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const savedTheme = localStorage.getItem('theme_mode');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                }
+            });
+
+            themeToggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const isDark = document.body.classList.contains('dark-mode');
+                localStorage.setItem('theme_mode', isDark ? 'dark' : 'light');
+            });
+        })();
+
+        // 9. ナス（低確率で全部サボテン）を画面上部から降らせるエフェクト関数
+        function spawnEggplants(count = 15) {
+            // 💡 10%の確率（0.1）で「全部サボテン」イベントが発生
+            const isAllCactus = Math.random() < 0.001; // 確率を変えたい場合は 0.05（5%）などに調整可
+
+            // 🌵 サボテンを引き当てたら実績解除
+            if (isAllCactus) {
+                unlockAchievement('CACTUS_FEVER');
+            }
+
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const eggplant = document.createElement('div');
+                    eggplant.className = 'falling-eggplant';
+
+                    // 確率で当たれば全部サボテン🌵、はずれたら全部ナス🍆
+                    eggplant.textContent = isAllCactus ? '🌵' : '🍆';
+
+                    eggplant.style.left = Math.random() * 95 + 'vw';
+                    eggplant.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                    const duration = Math.random() * 2 + 1.5;
+                    eggplant.style.animationDuration = duration + 's';
+
+                    document.body.appendChild(eggplant);
+
+                    setTimeout(() => {
+                        eggplant.remove();
+                    }, duration * 1000);
+                }, i * 120);
+            }
+        }
+        // 10. キーボード操作・ショートカット統合処理
+        document.addEventListener('keydown', function (e) {
+            const activeElement = document.activeElement;
+            const isSuggestVisible = suggestList && suggestList.style.display === 'block';
+            const suggestItems = suggestList ? suggestList.querySelectorAll('.suggest-item') : [];
+
+            // --- A. サジェスト表示中の「↑」「↓」「Enter」選択操作 ---
+            if (isSuggestVisible && suggestItems.length > 0) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    selectedSuggestIndex++;
+                    if (selectedSuggestIndex >= suggestItems.length) {
+                        selectedSuggestIndex = 0;
+                    }
+                    updateSuggestHighlight(suggestItems);
+                    return;
+                }
+
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    selectedSuggestIndex--;
+                    if (selectedSuggestIndex < 0) {
+                        selectedSuggestIndex = suggestItems.length - 1;
+                    }
+                    updateSuggestHighlight(suggestItems);
+                    return;
+                }
+
+                if (e.key === 'Enter' && selectedSuggestIndex >= 0) {
+                    e.preventDefault();
+                    suggestItems[selectedSuggestIndex].click();
+                    return;
+                }
+            }
+
+            // --- B. 非入力状態での「Enter」キーによる検索窓フォーカス ---
+            const isInputting = activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA';
+            if (e.key === 'Enter' && !isInputting && !isSuggestVisible) {
+                e.preventDefault();
+                if (searchInput) {
+                    searchInput.focus();
+                    searchInput.select();
+                }
+            }
+
+            // --- C. 「Esc」キーでサジェスト閉じる ＆ フォーカス解除 ---
+            if (e.key === 'Escape') {
+                if (suggestList) {
+                    suggestList.style.display = 'none';
+                }
+                if (searchInput) {
+                    searchInput.blur();
+                }
+            }
+        });
+
+        // サジェストのキーボード選択状態（ハイライト）を更新するヘルパー関数
+        function updateSuggestHighlight(items) {
+            items.forEach((item, index) => {
+                if (index === selectedSuggestIndex) {
+                    item.classList.add('active');
+                    item.scrollIntoView({ block: 'nearest' });
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // ==========================================
+        // 🔍 画像拡大ライトボックス機能
+        // ==========================================
+        (function () {
+            const overlay = document.createElement('div');
+            overlay.className = 'lightbox-overlay';
+
+            const expandedImg = document.createElement('img');
+            expandedImg.className = 'lightbox-image';
+            overlay.appendChild(expandedImg);
+
+            document.body.appendChild(overlay);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const images = document.querySelectorAll('.content-area img, .table-area img, #searchableContent img');
+
+                images.forEach(img => {
+                    img.addEventListener('click', (e) => {
+                        if (img.closest('#drag-sidebar') || img.closest('.theme-toggle-btn')) return;
+
+                        expandedImg.src = img.src;
+                        expandedImg.alt = img.alt || '拡大画像';
+                        overlay.classList.add('active');
+                    });
+                });
+            });
+
+            overlay.addEventListener('click', () => {
+                overlay.classList.remove('active');
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                    overlay.classList.remove('active');
+                }
+            });
+        })();
+
+        // ==========================================
+        // 🔝 円形プログレス付き Topへ戻るボタン処理（完全版）
+        // ==========================================
+        (function initScrollTopButton() {
+            const pathLength = 138.2; // 2 * π * 22
+
+            function setup() {
+                const scrollTopBtn = document.getElementById('scrollTopBtn');
+                const progressCircle = document.getElementById('progressCircle');
+
+                if (!scrollTopBtn || !progressCircle) return;
+
+                // 初期状態設定
+                progressCircle.style.strokeDasharray = `${pathLength}`;
+                progressCircle.style.strokeDashoffset = `${pathLength}`;
+
+                function updateProgress() {
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+                    // 50px以上スクロールしたら表示
+                    if (scrollTop > 50) {
+                        scrollTopBtn.classList.add('visible');
+                    } else {
+                        scrollTopBtn.classList.remove('visible');
+                    }
+
+                    // 進捗ゲージの更新
+                    if (scrollHeight > 0) {
+                        const progress = Math.min(Math.max(scrollTop / scrollHeight, 0), 1);
+                        const drawLength = pathLength * (1 - progress);
+                        progressCircle.style.strokeDashoffset = drawLength;
+                    }
+                }
+
+                // スクロールイベント追加
+                window.addEventListener('scroll', updateProgress, { passive: true });
+
+                // クリック時にスムーズに最上部へ移動
+                scrollTopBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+
+                // 初期表示チェック
+                updateProgress();
+            }
+
+            // DOM読み込み完了後に確実に実行
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setup);
+            } else {
+                setup();
+            }
+        })();
+    </script>
+    <!-- 🔝 Scroll Top Button -->
+    <div id="scrollTopBtn" class="scroll-top-container">
+        <svg class="scroll-progress-svg" viewBox="0 0 50 50">
+            <!-- 下地の円 -->
+            <circle class="progress-bg" cx="25" cy="25" r="22" />
+            <!-- スクロール進捗ゲージの円 -->
+            <circle id="progressCircle" class="progress-bar" cx="25" cy="25" r="22" />
+        </svg>
+        <!-- △の下線がない形 (ˆ) -->
+        <div class="scroll-top-arrow">ˆ</div>
+    </div>
+</body>
+
+</html>

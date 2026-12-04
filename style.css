@@ -1,0 +1,886 @@
+/* ==========================================
+   1. カラー変数定義（ダークモード切替用）
+   ========================================== */
+:root {
+    --bg-color: #f0fff0;
+    --text-color: #333333;
+    --primary-color: #048d46;
+    --big-word-color: #056935;
+
+    /* 左サイドバー用変数（ライトモード） */
+    --sidebar-bg: #e0f7e0;
+    --sidebar-text: #495057;
+    --sidebar-border: #b8dfb8;
+}
+
+body.dark-mode {
+    --bg-color: #474747;
+    --text-color: #e0e0e0;
+    --primary-color: #abfdaf;
+    --big-word-color: #81c784;
+
+    /* 左サイドバー用変数（ダークモード） */
+    --sidebar-bg: #4e4e4e;
+    --sidebar-text: #cccccc;
+    --sidebar-border: #d4d4d4;
+}
+
+/* ==========================================
+   2. 全体・ベーススタイル
+   ========================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-top: 70px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    line-height: 1.8;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background-color: #3d3d3d !important;
+    color: #e0e0e0 !important;
+}
+
+/* 💡 文章(<p>)、画像(img)、動画(video/iframe)をまとめて少し右にずらす */
+p,
+img,
+video,
+iframe {
+    margin-left: 20px;
+}
+
+.image-container img {
+    margin-left: 0;
+}
+
+.image-container {
+    margin-left: 20px;
+}
+
+.primary-text,
+h1,
+h2,
+h3 {
+    color: var(--primary-color);
+}
+
+h2,
+h3 {
+    scroll-margin-top: 120px;
+}
+
+.h2 {
+    text-align: left;
+    margin-left: 100px;
+    scroll-margin-top: 200px;
+    clear: both;
+}
+
+.big-word {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--big-word-color);
+    transition: color 0.3s;
+}
+
+/* ==========================================
+   3. ヘッダー ＆ 検索バー ＆ 実績表示
+   ========================================== */
+.search-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.search-input {
+    flex: 1;
+    padding: 8px 15px;
+    font-size: 15px;
+    border: 2px solid #388e3c !important;
+    border-radius: 20px;
+    outline: none;
+    box-sizing: border-box;
+    background-color: #ffffff !important;
+    color: #333333 !important;
+}
+
+.search-input:focus {
+    border-color: #007bff !important;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 6px;
+}
+
+.theme-toggle-btn img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover img {
+    transform: scale(1.1);
+}
+
+/* 検索サジェスト（固定色） */
+.suggest-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff !important;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0 0;
+}
+
+.suggest-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.suggest-item:last-child {
+    border-bottom: none;
+}
+
+.suggest-item:hover {
+    background-color: #f0f7ff !important;
+}
+
+.suggest-text {
+    color: #333333 !important;
+    font-size: 14px;
+    text-align: left;
+    white-space: normal;
+    word-break: break-all;
+    margin-right: 10px;
+}
+
+.suggest-text strong {
+    font-weight: bold;
+    color: #d9534f;
+}
+
+.suggest-arrow {
+    font-size: 16px;
+    color: #007bff;
+    flex-shrink: 0;
+}
+
+/* キーボード選択中のサジェスト項目ハイライト */
+.suggest-item.active {
+    background-color: #e4fde3 !important;
+    outline: 2px solid #21f367;
+}
+
+/* ==========================================
+   4. 左固定ナビゲーション（ダークモード連動）
+   ========================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+    z-index: 10;
+    background-color: var(--sidebar-bg);
+    border-right: 2px solid var(--sidebar-border);
+    padding: 80px 20px 20px 20px;
+    box-sizing: border-box;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.sidebar a,
+.sidebar p,
+.sidebar li {
+    color: var(--sidebar-text);
+    text-decoration: none;
+    display: block;
+}
+
+.sidebar a:hover {
+    color: #0066cc;
+}
+
+body.dark-mode .sidebar a:hover,
+body.dark-mode .sidebar li:hover {
+    color: #77cff8 !important;
+}
+
+/* ==========================================
+   5. 右側フローティングメモ（固定色）
+   ========================================== */
+.sidebar-right {
+    position: fixed;
+    top: 80px;
+    right: 30px;
+    width: auto;
+    z-index: 10;
+    display: inline-block;
+    background-color: #fdfdfd !important;
+    color: #333333 !important;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    cursor: move !important;
+}
+
+.sidebar-right h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333333 !important;
+}
+
+.sidebar-right h3.drag-handle {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sidebar-right h3 .btn-group {
+    display: flex;
+    gap: 5px;
+}
+
+.reset-btn {
+    background-color: #ffffff !important;
+    border: 1px solid #b8dfb8;
+    color: #339949 !important;
+    padding: 2px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer !important;
+}
+
+.reset-btn:hover {
+    background-color: #339949 !important;
+    color: #ffffff !important;
+}
+
+.minimize-btn {
+    background-color: #ffffff !important;
+    border: 1px solid #f8afa9;
+    color: #fc391f !important;
+    padding: 2px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer !important;
+}
+
+.minimize-btn:hover {
+    background-color: #e04b40 !important;
+    color: #ffffff !important;
+}
+
+.sidebar-right textarea {
+    width: 100%;
+    height: 300px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    resize: both;
+    font-family: sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    cursor: text !important;
+}
+
+.sidebar-right textarea.smooth-resize {
+    transition: all 0.3s ease-out;
+}
+
+.sidebar-right textarea:focus {
+    outline: none;
+    border-color: #339949 !important;
+    box-shadow: 0 0 5px rgba(51, 153, 73, 0.3);
+}
+
+.minimized-icon {
+    display: none;
+    width: 60px;
+    height: 60px;
+    cursor: move;
+    margin: 0 auto;
+    transition: transform 0.2s;
+}
+
+.minimized-icon:hover {
+    transform: scale(1.1);
+}
+
+.sidebar-right.minimized {
+    width: 92px;
+    height: 92px;
+    padding: 10px;
+    border-radius: 50%;
+    background-color: #e0f7e0 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #4fc755;
+    box-sizing: border-box;
+}
+
+.sidebar-right.minimized h3,
+.sidebar-right.minimized textarea {
+    display: none !important;
+}
+
+.sidebar-right.minimized .minimized-icon {
+    display: block;
+}
+
+/* ==========================================
+   6. レイアウト ＆ コンテンツエリア
+   ========================================== */
+.wrapper {
+    display: block;
+    position: relative;
+}
+
+main,
+.main-content,
+.content-area {
+    margin-left: 30px !important;
+    margin-right: auto !important;
+    max-width: 800px;
+    width: auto !important;
+    text-align: left !important;
+    padding-top: 60px;
+}
+
+.content-area,
+.table-area,
+#main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1170px !important;
+    box-sizing: border-box !important;
+}
+
+.table-area {
+    margin-left: 350px;
+    text-align: left;
+}
+
+.table-area p,
+.table-area h2 {
+    width: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    white-space: normal !important;
+}
+
+.inbi a {
+    text-decoration: none;
+}
+
+.image-container {
+    display: flex;
+    gap: 40px;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 各画像サイズ設定 */
+.mondai1,
+.kaitou12,
+.kaitou13 {
+    width: 900px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.mondai2 {
+    width: 275px;
+    height: auto;
+    margin-top: 20px;
+}
+
+.mondai3 {
+    width: 550px;
+    height: auto;
+    margin-top: 20px;
+}
+
+.mondai4,
+.kaitou2 {
+    width: 700px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.mondai5 {
+    width: 300px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.mondai6,
+.gif2,
+.kaitou4,
+.kaitou5,
+.kaitou6,
+.kaitou7,
+.kaitou8,
+.kaitou9,
+.kaitou19,
+.kaitou20,
+.kaitou21,
+.kaitou22,
+.kaitou26,
+.kaitou28,
+.kaitou37,
+.kaitou38,
+.kaitou39,
+.kaitou43 {
+    width: 1100px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.kaitou10,
+.kaitou14,
+.kaitou15,
+.kaitou18,
+.gif1,
+.kaitou33 {
+    width: 400px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.gif3 {
+    width: 900px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.kaitou11,
+.kaitou34 {
+    width: 600px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.kaitou16,
+.kaitou17 {
+    width: 800px;
+    height: auto;
+    margin-top: 10px;
+}
+
+.douga1 {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    margin-top: 20px;
+    display: block;
+}
+
+/* ==========================================
+   7. 3秒間発光強調 ＆ ナス落下アニメーション
+   ========================================== */
+.highlight-target {
+    animation: highlightGlow 3s ease-out forwards;
+}
+
+@keyframes highlightGlow {
+
+    0%,
+    70% {
+        background-color: #fff9c4;
+        box-shadow: 0 0 12px rgba(255, 235, 59, 0.8);
+    }
+
+    100% {
+        background-color: transparent;
+        box-shadow: none;
+    }
+}
+
+body.dark-mode .highlight-target {
+    animation: highlightGlowDark 3s ease-out forwards;
+}
+
+@keyframes highlightGlowDark {
+
+    0%,
+    70% {
+        background-color: #004d61;
+        box-shadow: 0 0 12px #4fc3f7;
+    }
+
+    100% {
+        background-color: transparent;
+        box-shadow: none;
+    }
+}
+
+/* 💡 上から落下するナスのスタイル */
+.falling-eggplant {
+    position: fixed;
+    top: -60px;
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+    animation: eggplantFall linear forwards;
+}
+
+@keyframes eggplantFall {
+    0% {
+        top: -60px;
+        transform: rotate(0deg);
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 105vh;
+        transform: rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   🏆 8. 実績解除（Achievements）バー ＆ ツールチップ ＆ トースト通知
+   ========================================== */
+.achievements-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+/* 獲得した実績の絵文字バッジ */
+.achievement-badge {
+    position: relative;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    transition: transform 0.2s, background-color 0.2s;
+    animation: badgePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.achievement-badge:hover {
+    transform: scale(1.2);
+    background: #e8f5e9;
+    border-color: #81c784;
+}
+
+/* 隠しリンク風・サイバーツールチップ */
+.achievement-badge .tooltip {
+    visibility: hidden;
+    opacity: 0;
+    width: max-content;
+    max-width: 250px;
+    background-color: #1a1a24;
+    color: #00ffcc;
+    /* ネオンカラー */
+    font-family: monospace, sans-serif;
+    font-size: 0.8rem;
+    text-align: left;
+    border: 1px solid #00ffcc;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 2000;
+    top: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    pointer-events: none;
+    line-height: 1.4;
+}
+
+/* ツールチップの吹き出し上矢印 */
+.achievement-badge .tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #1a1a24 transparent;
+}
+
+.achievement-badge:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* バッジ表示時のポップアニメーション */
+@keyframes badgePop {
+    0% {
+        transform: scale(0) rotate(-20deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 実績解除時の右下トースト通知 */
+.achievement-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2b2d42;
+    color: #fff;
+    border-left: 5px solid #76ff4c;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+    animation: slideInRight 0.4s ease, fadeOut 0.5s ease 3.5s forwards;
+}
+
+.achievement-toast .toast-title {
+    font-size: 0.75rem;
+    color: #8dff96;
+    font-weight: bold;
+}
+
+.achievement-toast .toast-desc {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* ==========================================
+   🔍 ライトボックス（画像拡大表示）スタイル
+   ========================================== */
+
+/* クリック可能な画像にカーソルを追加 */
+.content-area img {
+    cursor: zoom-in;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.content-area img:hover {
+    opacity: 0.9;
+}
+
+/* 背景を暗くするモーダルオーバーレイ */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    /* 周りを暗くする背景色 */
+    backdrop-filter: blur(5px);
+    /* 背景をわずかにすりガラス状にぼかす */
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+    /* 暗い部分をクリックして閉じるカーソル */
+}
+
+/* ライトボックス表示時 */
+.lightbox-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 拡大表示される画像本体 */
+.lightbox-image {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(56, 56, 56, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: zoom-out;
+}
+
+.lightbox-overlay.active .lightbox-image {
+    transform: scale(1);
+}
+
+/* ==========================================
+   🔝 円形プログレスゲージ付き Topに戻るボタン
+   ========================================== */
+.scroll-top-container {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    width: 50px !important;
+    height: 50px !important;
+    z-index: 9995 !important;
+    /* メモ帳(z-index:10)等より確実に前面に配置 */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+    cursor: pointer !important;
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* 丸い影をつけて背景から浮き立たせる */
+    border-radius: 50%;
+}
+
+/* スクロールしたら表示するクラス */
+.scroll-top-container.visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.scroll-top-container:hover {
+    transform: scale(1.1);
+}
+
+/* SVG円軌道の共通スタイル */
+.scroll-progress-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    /* 12時の位置からゲージが伸びるように回転 */
+    overflow: visible;
+}
+
+/* 薄い背景の円軌道 */
+.progress-bg {
+    fill: #ffffff;
+    stroke: #e0e0e0;
+    stroke-width: 4;
+}
+
+/* ダークモード時のボタン背景 */
+body.dark-mode .progress-bg {
+    fill: #2b2d42;
+    stroke: #4a4e69;
+}
+
+/* スクロール量に応じて伸びる緑線 */
+.progress-bar {
+    fill: none;
+    stroke: var(--primary-color, #048d46);
+    stroke-width: 4;
+    stroke-linecap: round;
+    /* 円周 (2 * π * r = 2 * 3.14159 * 22 ≈ 138.2) */
+    stroke-dasharray: 138.2;
+    stroke-dashoffset: 138.2;
+    transition: stroke-dashoffset 0.1s linear;
+}
+
+/* 中央の矢印アイコン（△の下線なし＝^） */
+.scroll-top-arrow {
+    position: absolute;
+    top: 45%;
+    /* 文字位置を真ん中に微調整 */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color, #048d46);
+    pointer-events: none;
+    line-height: 1;
+}
+
+body.dark-mode .scroll-top-arrow {
+    color: var(--primary-color, #abfdaf);
+}
